@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manny Machado | San Diego Padres</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts (Padres-style approximation) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+    </style>
+
+    <style>
+        :root {
+            /* Official Padres colors */
+            --padres-brown: #2F241D;
+            --padres-gold:  #FFC425;
+            --padres-cream: #F5F1E8;
+            --padres-white: #FFFFFF;
+            --text-dark:    #1A1A1A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--padres-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Oswald', system-ui, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        a {
+            color: var(--padres-brown);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* HEADER / NAV */
+        header {
+            background: var(--padres-brown);
+            color: var(--padres-white);
+            border-bottom: 4px solid var(--padres-gold);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0.5rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .brand-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--padres-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--padres-gold);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        nav a {
+            color: var(--padres-white);
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--padres-gold);
+            transition: width 0.2s ease-out;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO */
+        .hero {
+            background: radial-gradient(circle at top left, var(--padres-gold) 0, var(--padres-brown) 52%, #000 100%);
+            color: var(--padres-white);
+            padding: 3.5rem 1.25rem 2.5rem;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-number {
+            font-size: 5rem;
+            color: var(--padres-gold);
+            line-height: 0.85;
+            text-shadow: 0 0 10px rgba(0,0,0,0.7);
+        }
+
+        .hero-name {
+            font-size: 3rem;
+            margin-top: 0.25rem;
+        }
+
+        .hero-meta {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #f7f7f7;
+        }
+
+        .hero-tagline {
+            margin-top: 1.25rem;
+            font-size: 1.05rem;
+            max-width: 32rem;
+        }
+
+        .hero-chip-row {
+            margin-top: 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .chip {
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .hero-photo {
+            justify-self: center;
+            background: var(--padres-cream);
+            border-radius: 999px;
+            padding: 0.35rem;
+            border: 3px solid var(--padres-gold);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+        }
+
+        .hero-photo img {
+            display: block;
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 999px;
+        }
+
+        /* QUICK STATS STRIP */
+        .quick-stats {
+            background: var(--padres-gold);
+            color: var(--padres-brown);
+            padding: 1.25rem 1.25rem;
+        }
+
+        .quick-stats-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-stat {
+            background: rgba(255,255,255,0.35);
+            border-radius: 10px;
+            padding: 0.5rem 0.75rem;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.12);
+        }
+
+        .quick-stat-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .quick-stat-value {
+            font-family: 'Oswald', system-ui, sans-serif;
+            font-size: 1.7rem;
+            line-height: 1.1;
+        }
+
+        .quick-stat-meta {
+            font-size: 0.7rem;
+            margin-top: 0.1rem;
+        }
+
+        /* MAIN LAYOUT */
+        main {
+            max-width: 1100px;
+            margin: 2.5rem auto 3rem;
+            padding: 0 1.25rem;
+            display: grid;
+            grid-template-columns: 2fr 1.2fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--padres-white);
+            border-radius: 12px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+            padding: 1.5rem 1.5rem 1.25rem;
+            border-top: 4px solid var(--padres-brown);
+        }
+
+        .card-alt {
+            border-top-color: var(--padres-gold);
+        }
+
+        .card h2, .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-subtitle {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: #777;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            margin-top: 0.4rem;
+        }
+
+        thead {
+            background: var(--padres-brown);
+            color: var(--padres-white);
+        }
+
+        th, td {
+            padding: 0.45rem 0.6rem;
+            text-align: left;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f5f5f5;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        /* BADGES / LISTS */
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.25rem 0 0.6rem;
+        }
+
+        .badge {
+            background: var(--padres-cream);
+            color: var(--padres-brown);
+            border-radius: 999px;
+            padding: 0.18rem 0.55rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .award-list {
+            list-style: none;
+            margin-top: 0.35rem;
+        }
+
+        .award-list li {
+            display: flex;
+            gap: 0.6rem;
+            align-items: baseline;
+            padding: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+
+        .award-icon {
+            font-size: 1rem;
+        }
+
+        /* PHOTOS & VIDEO SECTION */
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .photo-card, .video-card {
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        .photo-card img {
+            width: 100%;
+            display: block;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .photo-caption {
+            padding: 0.4rem 0.7rem 0.5rem;
+            font-size: 0.8rem;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .video-card {
+            padding: 0.6rem 0.7rem 0.7rem;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .video-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin-top: 0.2rem;
+            font-size: 0.8rem;
+            color: var(--padres-gold);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--padres-brown);
+            color: var(--padres-white);
+            border-top: 4px solid var(--padres-gold);
+            padding: 1.5rem 1.25rem 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .footer-meta {
+            opacity: 0.7;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-photo {
+                order: -1;
+            }
+            main {
+                grid-template-columns: 1fr;
+            }
+            .quick-stats-inner {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .quick-stats-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero-name {
+                font-size: 2.2rem;
+            }
+            .hero-number {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-inner">
+        <div class="brand">
+            <div class="brand-badge">SD</div>
+            <span>Padres · Machado 13</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="#media">Photos & Video</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="overview">
+    <div class="hero-inner">
+        <div>
+            <div class="hero-number">13</div>
+            <h1 class="hero-name">Manny Machado</h1>
+            <div class="hero-meta">Third Base · San Diego Padres</div>
+            <p class="hero-tagline">
+                Elite two-way cornerstone for San Diego, pairing Gold Glove defense with middle-of-the-order power and leadership.
+            </p>
+
+            <div class="hero-chip-row">
+                <span class="chip">All-Star 3B</span>
+                <span class="chip">Multiple Silver Slugger Awards</span>
+                <span class="chip">Gold Glove & Platinum Glove</span>
+            </div>
+        </div>
+
+        <div class="hero-photo">
+            <!-- Replace this placeholder with an actual Machado photo URL -->
+            <img src="https://via.placeholder.com/400x400.png?text=Manny+Machado" alt="Manny Machado in a San Diego Padres uniform">
+        </div>
+    </div>
+</section>
+
+<section class="quick-stats">
+    <div class="quick-stats-inner">
+        <div class="quick-stat">
+            <div class="quick-stat-label">2025 Avg</div>
+            <div class="quick-stat-value">.275</div>
+            <div class="quick-stat-meta">159 G</div>
+        </div>
+        <div class="quick-stat">
+            <div class="quick-stat-label">2025 HR / RBI</div>
+            <div class="quick-stat-value">27 / 95</div>
+            <div class="quick-stat-meta">.335 OBP · .460 SLG</div>
+        </div>
+        <div class="quick-stat">
+            <div class="quick-stat-label">Career HR</div>
+            <div class="quick-stat-value">369</div>
+            <div class="quick-stat-meta">2,069 H · 1,144 RBI</div>
+        </div>
+        <div class="quick-stat">
+            <div class="quick-stat-label">Statcast (2025)</div>
+            <div class="quick-stat-value">92.9</div>
+            <div class="quick-stat-meta">Avg EV (mph) · 51.5% HH%</div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <!-- LEFT COLUMN -->
+    <section class="card">
+        <h2>Player Bio</h2>
+        <div class="card-subtitle">El Ministro · Franchise Cornerstone</div>
+        <p>
+            Manuel Arturo “Manny” Machado was born July 6, 1992, in Miami, Florida and was drafted 3rd overall
+            by the Baltimore Orioles in 2010 before debuting in the majors in August 2012. 
+        </p>
+        <p>
+            He signed a 10-year, $300 million deal with the San Diego Padres before the 2019 season and has since
+            become the face of the franchise at third base, anchoring both the lineup and infield defense.
+        </p>
+        <p>
+            As of the end of 2025, Machado owns a career batting line of .279 with 2,069 hits, 369 home runs and
+            1,144 RBI across 1,894 regular-season games. 
+        </p>
+        <div class="badge-row">
+            <span class="badge">Drafted 3rd Overall (2010)</span>
+            <span class="badge">MLB Debut: 2012</span>
+            <span class="badge">Padre Since 2019</span>
+        </div>
+    </section>
+
+    <section class="card card-alt" id="stats">
+        <h2>Career Snapshot</h2>
+        <div class="card-subtitle">Through the 2025 Regular Season</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Games Played</td>
+                    <td>1,894</td>
+                </tr>
+                <tr>
+                    <td>Hits</td>
+                    <td>2,069</td>
+                </tr>
+                <tr>
+                    <td>Home Runs</td>
+                    <td>369</td>
+                </tr>
+                <tr>
+                    <td>Runs Batted In</td>
+                    <td>1,144</td>
+                </tr>
+                <tr>
+                    <td>Stolen Bases</td>
+                    <td>113</td>
+                </tr>
+                <tr>
+                    <td>Career Slash Line</td>
+                    <td>.279 AVG · .338 OBP · .486 SLG (.824 OPS)</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- LEFT COLUMN SECOND CARD -->
+    <section class="card">
+        <h2>2025 Season Line</h2>
+        <div class="card-subtitle">Padres · National League</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>G</th>
+                    <th>AB</th>
+                    <th>R</th>
+                    <th>H</th>
+                    <th>2B</th>
+                    <th>HR</th>
+                    <th>RBI</th>
+                    <th>SB</th>
+                    <th>AVG / OBP / SLG</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>159</td>
+                    <td>615</td>
+                    <td>91</td>
+                    <td>169</td>
+                    <td>33</td>
+                    <td>27</td>
+                    <td>95</td>
+                    <td>14</td>
+                    <td>.275 / .335 / .460</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin-top: 0.9rem;">Advanced Batted-Ball Profile (2025)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Avg EV</th>
+                    <th>Hard-Hit %</th>
+                    <th>Barrel %</th>
+                    <th>xwOBA</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>92.9 mph</td>
+                    <td>51.5%</td>
+                    <td>12.9%</td>
+                    <td>.355</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- RIGHT COLUMN: AWARDS / ACCOLADES -->
+    <section class="card">
+        <h2>Accolades & Honors</h2>
+        <div class="card-subtitle">League-wide Recognition</div>
+        <ul class="award-list">
+            <li>
+                <span class="award-icon">⭐</span>
+                <span>Multiple-time MLB All-Star in both the American and National Leagues.</span>
+            </li>
+            <li>
+                <span class="award-icon">🏆</span>
+                <span>Two Rawlings Gold Glove Awards plus a Platinum Glove recognizing the league’s top defender.</span>
+            </li>
+            <li>
+                <span class="award-icon">⚾</span>
+                <span>Several Silver Slugger Awards at third base, including back-to-back wins with the Padres in 2024 and 2025.</span>
+            </li>
+            <li>
+                <span class="award-icon">🔥</span>
+                <span>All-MLB First Team selections and multiple Player of the Week and Month honors across his career.</span>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card card-alt">
+        <h2>Padres Fit</h2>
+        <div class="card-subtitle">Why He Matters in San Diego</div>
+        <p>
+            Machado combines elite third-base defense with middle-of-the-order production, consistently ranking near the
+            top of the league in games played, total bases and run production.
+        </p>
+        <p>
+            His presence stabilizes the Padres’ infield, lengthens the lineup, and sets a standard for preparation and
+            intensity that younger players can follow.
+        </p>
+    </section>
+
+    <!-- FULL WIDTH MEDIA SECTION -->
+    <section class="card full-width" id="media">
+        <h2>Photos & Video Highlights</h2>
+        <div class="card-subtitle">Visual Look at El Ministro</div>
+
+        <div class="media-grid">
+            <!-- PHOTO CARDS (replace placeholder URLs with real Machado photos) -->
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/600x400.png?text=In-game+Action" alt="Manny Machado fielding a ground ball">
+                <div class="photo-caption">Locking down the hot corner with signature footwork and arm strength.</div>
+            </div>
+
+            <div class="photo-card">
+                <img src="https://via.placeholder.com/600x400.png?text=Home+Run+Trot" alt="Manny Machado after a home run for the Padres">
+                <div class="photo-caption">Trotting around the bases after one of his many homers in a Padres uniform.</div>
+            </div>
+
+            <!-- VIDEO CARDS: using links to real highlight pages; swap in iframe embeds if desired -->
+            <div class="video-card">
+                <div class="video-title">3-for-4 Showcase</div>
+                <p style="font-size:0.8rem;">
+                    Watch Machado spray hits all over the yard in a standout performance.
+                </p>
+                <a class="video-link" href="https://www.mlb.com/padres/video/manny-machado-goes-3-for-4" target="_blank" rel="noopener">
+                    ▶ Open highlight on MLB.com
+                </a>
+            </div>
+
+            <div class="video-card">
+                <div class="video-title">Welcome to San Diego</div>
+                <p style="font-size:0.8rem;">
+                    Relive the press conference where the Padres officially introduced Manny Machado.
+                </p>
+                <a class="video-link" href="https://www.mlb.com/padres/video/padres-introduce-manny-machado-c2522890583" target="_blank" rel="noopener">
+                    ▶ Watch introduction video
+                </a>
+            </div>
+
+            <div class="video-card">
+                <div class="video-title">Clutch RBI Moments</div>
+                <p style="font-size:0.8rem;">
+                    Late-game RBI knocks that showcase his calm, power, and feel for the moment.
+                </p>
+                <a class="video-link" href="https://www.mlb.com/padres/video/blake-snell-in-play-run-s-to-manny-machado" target="_blank" rel="noopener">
+                    ▶ See game-winning swing
+                </a>
+            </div>
+        </div>
+
+        <!-- Note to yourself inside the page (not visible to users) -->
+        <!--
+            To embed YouTube or MLB video players directly, replace the links above
+            with <iframe> tags using the providers' official embed codes.
+        -->
+    </section>
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div>Fan-made Manny Machado page · San Diego Padres colors and style.</div>
+        <div class="footer-meta">
+            Color palette: Padres Brown #2F241D · Padres Gold #FFC425 · Cream accent.
+        </div>
+        <div class="footer-meta">
+            Not affiliated with MLB or the San Diego Padres. All statistics and information are for educational/fan use.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

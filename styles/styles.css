@@ -1,0 +1,103 @@
+body{
+    background-color:rgb(47, 36, 31);
+}
+
+h1{color:gold;
+    text-align:center;
+    font-weight: bold;
+    font-style:italic;
+    text-decoration: underline
+
+}
+p{
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color:gold;
+    text-align: center;
+
+
+}
+
+body{
+    background-color:rgb(47, 36, 31);
+}
+
+h1{color:gold;
+    text-align:center;
+    font-weight: bold;
+    font-style:italic;
+    text-decoration: underline
+
+}
+p{
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif
+
+
+
+
+
+
+}
+h3{
+ font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color:gold;
+    text-align: center;hh
+
+
+
+
+
+}
+
+.common{ 
+background-color: grey;;
+border: 2px solid white;
+position: absolute;
+
+
+}
+
+
+.header{
+    top: 5px;
+    left: 15px;
+    right: 25px;
+    height: 100px;
+}
+
+.left{
+    top:115px;
+    left: 15px;
+    width: 100px;
+    bottom: 40px;
+     /*height: fit-content; */
+}
+
+.right{
+    top:115px;
+    right: 25px;
+    width: 100px;
+    bottom: 40px;
+    /*height: fit-content; */
+
+
+
+}
+
+.main{
+    top:115px;
+    left: 130px;
+    right: 140px;
+    padding-bottom: 60px;
+    /*height: fit-content; */
+}
+.footer{
+    position: fixed; 
+    bottom: 5px;
+    height: 25px;
+    left: 15px;
+    right: 25px;
+    z-index: 10;
+}
+
+
+
